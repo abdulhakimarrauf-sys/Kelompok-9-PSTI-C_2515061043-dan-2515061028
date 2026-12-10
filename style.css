@@ -1,0 +1,311 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #222;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 820px;
+  max-width: 100%;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.subjudul {
+  margin: 4px 0 14px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* ================= PETA PETUALANGAN ================= */
+#peta {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #c5d9b5;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Gambar 3D berlatar putih: putihnya "dilebur" ke warna rumput */
+.gambar-3d {
+  mix-blend-mode: multiply;
+}
+
+/* --- Jalan setapak --- */
+.jalan-tepi   { fill: none; stroke: #b48a52; stroke-width: 26; stroke-linecap: round; }
+.jalan-isi    { fill: none; stroke: #ecd3a0; stroke-width: 20; stroke-linecap: round; }
+.jalan-tengah { fill: none; stroke: #fffaf0; stroke-width: 2; stroke-dasharray: 6 8; }
+
+/* Jalan yang sedang dilalui: garis oranye mengalir */
+.jalan-sorot {
+  fill: none;
+  stroke: #ff9800;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 10 8;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.jalan-sorot.nyala {
+  opacity: 1;
+  animation: alir 0.5s linear infinite;
+}
+
+.arah-jalan { fill: #9a7340; }
+
+.lencana-simbol circle { fill: #ffffff; stroke: #d32f2f; stroke-width: 2; }
+.lencana-simbol text {
+  font-size: 14px;
+  font-weight: bold;
+  fill: #d32f2f;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* --- Lokasi (state) --- */
+.lokasi {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* Lokasi tidak aktif dibuat sedikit pudar */
+.lokasi .pulau {
+  filter: grayscale(0.55) brightness(1.05);
+  opacity: 0.8;
+  transition: filter 0.3s, opacity 0.3s;
+}
+.lokasi.aktif .pulau {
+  filter: none;
+  opacity: 1;
+}
+
+/* Cahaya di bawah pulau saat aktif (warna khas tiap state) */
+.cahaya {
+  fill: var(--warna, #ffd54f);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.lokasi.aktif .cahaya {
+  animation: denyut 1.6s ease-in-out infinite;
+}
+
+.lokasi[data-state="q0"] { --warna: #64b5f6; }
+.lokasi[data-state="q1"] { --warna: #66bb6a; }
+.lokasi[data-state="q2"] { --warna: #ffa726; }
+.lokasi[data-state="q3"] { --warna: #26c6da; }
+.lokasi[data-state="q4"] { --warna: #ab47bc; }
+.lokasi[data-state="q5"] { --warna: #fdd835; }
+
+/* Lencana nama state */
+.lencana rect {
+  fill: #ffffff;
+  stroke: #555;
+  stroke-width: 1.5;
+  transition: fill 0.3s, stroke 0.3s;
+}
+.lencana text {
+  font-size: 13px;
+  font-weight: bold;
+  fill: #333;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.lokasi.aktif .lencana rect { fill: var(--warna); stroke: #333; }
+.lokasi.aktif .lencana text { fill: #fff; }
+.lokasi[data-state="q5"].aktif .lencana text { fill: #3e2723; }
+
+/* Lokasi baru aktif: memantul */
+.lokasi.masuk { animation: pantul 0.5s ease-out; }
+
+/* Cabang mati: bergoyang dan memerah */
+.lokasi.mati { animation: goyang 0.5s ease-in-out; }
+.lokasi.mati .pulau { filter: sepia(1) saturate(4) hue-rotate(-40deg); opacity: 1; }
+
+/* Kilauan harta saat final state tercapai */
+.kilau { opacity: 0; font-size: 22px; text-anchor: middle; }
+.lokasi.menang .kilau { animation: kilau 1.2s ease-in-out infinite; }
+.lokasi.menang .kilau:nth-of-type(2) { animation-delay: 0.4s; }
+.lokasi.menang .kilau:nth-of-type(3) { animation-delay: 0.8s; }
+
+/* --- Penjelajah --- */
+.badan {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.penjelajah.diam .badan { animation: napas 1.8s ease-in-out infinite; }
+.penjelajah.tiba .badan { animation: tiba 0.45s ease-out; }
+.penjelajah.gugur .badan { animation: gugur 0.7s ease-in forwards; }
+
+.teks-gugur {
+  font-size: 26px;
+  font-weight: bold;
+  fill: #c62828;
+  text-anchor: middle;
+  animation: naik-pudar 0.9s ease-out forwards;
+}
+
+.keterangan-peta {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #777;
+}
+
+/* ================= TOMBOL ================= */
+.tombol-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  max-width: 480px;
+  margin: 14px auto 8px;
+}
+
+button {
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #ffffff;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #bbb;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+}
+button:hover:not(:disabled) { background: #f0f0f0; transform: translateY(-1px); }
+button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 #bbb; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-reset {
+  font-weight: bold;
+  background: #e0e0e0;
+  width: 200px;
+  margin-bottom: 10px;
+}
+
+/* ================= STATUS ================= */
+.teks-status {
+  font-family: Consolas, monospace;
+  font-size: 15px;
+  margin: 4px 0;
+}
+
+.hasil {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 8px 0 12px;
+}
+.diterima { color: #2e7d32; }
+.ditolak  { color: #c62828; }
+
+.pesan {
+  margin: 8px 0 12px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  border: 1px solid #ccc;
+  background: #ffffff;
+  color: #333;
+}
+.pesan.info       { background: #e3f2fd; border-color: #90caf9; color: #0d47a1; }
+.pesan.peringatan { background: #ffebee; border-color: #ef9a9a; color: #b71c1c; }
+.pesan.sukses     { background: #e8f5e9; border-color: #a5d6a7; color: #1b5e20; }
+
+.riwayat-label {
+  text-align: left;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+#riwayat {
+  width: 100%;
+  height: 130px;
+  padding: 8px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow-y: auto;
+}
+#riwayat .baris {
+  white-space: pre-wrap;
+  animation: muncul-halus 0.3s ease-out;
+}
+
+.pop { animation: pop 0.35s ease-out; }
+.muncul-halus { animation: muncul-halus 0.35s ease-out; }
+
+/* ================= KEYFRAMES ================= */
+@keyframes alir { to { stroke-dashoffset: -18; } }
+
+@keyframes denyut {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50%      { opacity: 0.7;  transform: scale(1.1); }
+}
+
+@keyframes pantul {
+  0%   { transform: scale(0.85); }
+  60%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes goyang {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes kilau {
+  0%, 100% { opacity: 0; transform: translateY(4px) scale(0.6); }
+  50%      { opacity: 1; transform: translateY(-6px) scale(1.1); }
+}
+
+@keyframes napas {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(1.04); }
+}
+
+@keyframes tiba {
+  0%   { transform: translateY(0); }
+  40%  { transform: translateY(-14px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes gugur {
+  0%   { opacity: 1; transform: translateY(0) rotate(0); }
+  100% { opacity: 0; transform: translateY(18px) rotate(-25deg); }
+}
+
+@keyframes naik-pudar {
+  0%   { opacity: 0; transform: translateY(6px); }
+  30%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-24px); }
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.85); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes muncul-halus {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

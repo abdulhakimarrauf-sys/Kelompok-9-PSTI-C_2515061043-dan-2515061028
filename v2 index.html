@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adventure Path - Simulasi NFA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Judul -->
+    <h1>Adventure Path</h1>
+    <p class="subjudul">Simulasi Jalur Petualangan Menggunakan NFA</p>
+
+    <!-- Peta Petualangan 3D -->
+    <svg id="peta" viewBox="0 0 800 430" aria-label="Peta NFA Adventure Path">
+      <defs>
+        <linearGradient id="rumput" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f3faea" />
+          <stop offset="100%" stop-color="#dcefc8" />
+        </linearGradient>
+        <pattern id="titik-rumput" width="26" height="26" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="4" r="1.6" fill="#c4dfab" />
+          <circle cx="17" cy="16" r="1.2" fill="#cfe6b9" />
+        </pattern>
+      </defs>
+      <rect width="800" height="430" fill="url(#rumput)" />
+      <rect width="800" height="430" fill="url(#titik-rumput)" />
+      <g id="lapisan-jalan"></g>
+      <g id="lapisan-lokasi"></g>
+      <g id="lapisan-penjelajah"></g>
+    </svg>
+    <p class="keterangan-peta">
+      Setiap penjelajah mewakili satu state aktif. Saat input <b>a</b>, penjelajah membelah diri
+      ke Hutan dan Gunung secara bersamaan (sifat nondeterministik).
+    </p>
+
+    <!-- Tombol Input Simbol -->
+    <div class="tombol-grid">
+      <button onclick="inputSimbol('a')">a : Mulai Perjalanan</button>
+      <button onclick="inputSimbol('b')">b : Jalur Hutan &rarr; Sungai</button>
+      <button onclick="inputSimbol('c')">c : Jalur Gunung &rarr; Gua</button>
+      <button onclick="inputSimbol('d')">d : Menuju Harta Karun</button>
+    </div>
+
+    <button class="btn-reset" onclick="resetSimulasi()">Ulangi Simulasi</button>
+
+    <!-- Informasi Input, State Aktif, Hasil -->
+    <div id="label-input" class="teks-status"></div>
+    <div id="label-state" class="teks-status"></div>
+    <div id="label-hasil" class="hasil"></div>
+
+    <!-- Pesan Keterangan / Peringatan Transisi -->
+    <div id="pesan-keterangan" class="pesan"></div>
+
+    <!-- Riwayat Perpindahan State -->
+    <div class="riwayat-label">Riwayat Perpindahan State:</div>
+    <div id="riwayat"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
