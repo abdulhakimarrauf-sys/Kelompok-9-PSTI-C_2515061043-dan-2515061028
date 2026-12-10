@@ -29,7 +29,6 @@ h1 {
   color: #555;
 }
 
-/* ================= PETA PETUALANGAN ================= */
 #peta {
   width: 100%;
   height: auto;
@@ -39,17 +38,14 @@ h1 {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
-/* Gambar 3D berlatar putih: putihnya "dilebur" ke warna rumput */
 .gambar-3d {
   mix-blend-mode: multiply;
 }
 
-/* --- Jalan setapak --- */
 .jalan-tepi   { fill: none; stroke: #b48a52; stroke-width: 26; stroke-linecap: round; }
 .jalan-isi    { fill: none; stroke: #ecd3a0; stroke-width: 20; stroke-linecap: round; }
 .jalan-tengah { fill: none; stroke: #fffaf0; stroke-width: 2; stroke-dasharray: 6 8; }
 
-/* Jalan yang sedang dilalui: garis oranye mengalir */
 .jalan-sorot {
   fill: none;
   stroke: #ff9800;
@@ -75,13 +71,11 @@ h1 {
   dominant-baseline: central;
 }
 
-/* --- Lokasi (state) --- */
 .lokasi {
   transform-box: fill-box;
   transform-origin: center bottom;
 }
 
-/* Lokasi tidak aktif dibuat sedikit pudar */
 .lokasi .pulau {
   filter: grayscale(0.55) brightness(1.05);
   opacity: 0.8;
@@ -92,7 +86,6 @@ h1 {
   opacity: 1;
 }
 
-/* Cahaya di bawah pulau saat aktif (warna khas tiap state) */
 .cahaya {
   fill: var(--warna, #ffd54f);
   opacity: 0;
@@ -110,7 +103,6 @@ h1 {
 .lokasi[data-state="q4"] { --warna: #ab47bc; }
 .lokasi[data-state="q5"] { --warna: #fdd835; }
 
-/* Lencana nama state */
 .lencana rect {
   fill: #ffffff;
   stroke: #555;
@@ -128,20 +120,16 @@ h1 {
 .lokasi.aktif .lencana text { fill: #fff; }
 .lokasi[data-state="q5"].aktif .lencana text { fill: #3e2723; }
 
-/* Lokasi baru aktif: memantul */
 .lokasi.masuk { animation: pantul 0.5s ease-out; }
 
-/* Cabang mati: bergoyang dan memerah */
 .lokasi.mati { animation: goyang 0.5s ease-in-out; }
 .lokasi.mati .pulau { filter: sepia(1) saturate(4) hue-rotate(-40deg); opacity: 1; }
 
-/* Kilauan harta saat final state tercapai */
 .kilau { opacity: 0; font-size: 22px; text-anchor: middle; }
 .lokasi.menang .kilau { animation: kilau 1.2s ease-in-out infinite; }
 .lokasi.menang .kilau:nth-of-type(2) { animation-delay: 0.4s; }
 .lokasi.menang .kilau:nth-of-type(3) { animation-delay: 0.8s; }
 
-/* --- Penjelajah --- */
 .badan {
   transform-box: fill-box;
   transform-origin: center bottom;
@@ -164,7 +152,6 @@ h1 {
   color: #777;
 }
 
-/* ================= TOMBOL ================= */
 .tombol-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -195,7 +182,6 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   margin-bottom: 10px;
 }
 
-/* ================= STATUS ================= */
 .teks-status {
   font-family: Consolas, monospace;
   font-size: 15px;
@@ -251,7 +237,6 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .pop { animation: pop 0.35s ease-out; }
 .muncul-halus { animation: muncul-halus 0.35s ease-out; }
 
-/* ================= KEYFRAMES ================= */
 @keyframes alir { to { stroke-dashoffset: -18; } }
 
 @keyframes denyut {
