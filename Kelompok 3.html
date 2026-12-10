@@ -8,11 +8,11 @@
 </head>
 <body>
   <div class="container">
-    <!-- Judul -->
+   
     <h1>Adventure Path</h1>
     <p class="subjudul">Simulasi Jalur Petualangan Menggunakan NFA</p>
 
-    <!-- Peta Petualangan 3D -->
+    -- Peta Petualangan 3D -->
     <svg id="peta" viewBox="0 0 800 430" aria-label="Peta NFA Adventure Path">
       <defs>
         <linearGradient id="rumput" x1="0" y1="0" x2="0" y2="1">
@@ -35,7 +35,7 @@
       ke Hutan dan Gunung secara bersamaan (sifat nondeterministik).
     </p>
 
-    <!-- Tombol Input Simbol -->
+    
     <div class="tombol-grid">
       <button onclick="inputSimbol('a')">a : Mulai Perjalanan</button>
       <button onclick="inputSimbol('b')">b : Jalur Hutan &rarr; Sungai</button>
@@ -45,15 +45,15 @@
 
     <button class="btn-reset" onclick="resetSimulasi()">Ulangi Simulasi</button>
 
-    <!-- Informasi Input, State Aktif, Hasil -->
+    
     <div id="label-input" class="teks-status"></div>
     <div id="label-state" class="teks-status"></div>
     <div id="label-hasil" class="hasil"></div>
 
-    <!-- Pesan Keterangan / Peringatan Transisi -->
+    
     <div id="pesan-keterangan" class="pesan"></div>
 
-    <!-- Riwayat Perpindahan State -->
+    
     <div class="riwayat-label">Riwayat Perpindahan State:</div>
     <div id="riwayat"></div>
   </div>
