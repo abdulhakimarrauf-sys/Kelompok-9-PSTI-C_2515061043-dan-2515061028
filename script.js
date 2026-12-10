@@ -1,7 +1,3 @@
-// =====================================================================
-// BAGIAN 1: DEFINISI NFA
-// =====================================================================
-
 const STATES = {
   q0: "Start",
   q1: "Hutan",
@@ -21,7 +17,6 @@ const ALFABET = {
 const STATE_AWAL = "q0";
 const FINAL_STATE = new Set(["q5"]);
 
-// Fungsi transisi: "state,simbol" -> array state tujuan
 const TRANSISI = {
   "q0,a": ["q1", "q2"],
   "q1,b": ["q3"],
@@ -30,16 +25,11 @@ const TRANSISI = {
   "q4,d": ["q5"],
 };
 
-// =====================================================================
-// BAGIAN 2: LOGIKA NFA
-// =====================================================================
 
-// Mengembalikan himpunan state tujuan. Jika tidak ada transisi -> Set kosong.
 function delta(state, simbol) {
   return new Set(TRANSISI[`${state},${simbol}`] || []);
 }
 
-// Memproses SATU simbol untuk SEMUA state aktif sekaligus (union)
 function langkah(stateAktif, simbol) {
   const stateBaru = new Set();
   for (const state of stateAktif) {
@@ -50,7 +40,6 @@ function langkah(stateAktif, simbol) {
   return stateBaru;
 }
 
-// Input diterima jika q5 termasuk dalam state aktif
 function diterima(stateAktif) {
   for (const f of FINAL_STATE) {
     if (stateAktif.has(f)) return true;
@@ -58,17 +47,11 @@ function diterima(stateAktif) {
   return false;
 }
 
-// Mengubah Set menjadi teks rapi, contoh: {q1, q2} atau ∅
 function formatHimpunan(himpunan) {
   if (himpunan.size === 0) return "∅";
   return "{" + [...himpunan].sort().join(", ") + "}";
 }
 
-// =====================================================================
-// BAGIAN 3: GAMBAR PETA 3D
-// =====================================================================
-
-// Posisi tengah setiap lokasi pada peta (x, y)
 const POSISI = {
   q0: [95, 215],
   q1: [300, 105],
@@ -78,7 +61,6 @@ const POSISI = {
   q5: [705, 215],
 };
 
-// Gambar 3D setiap lokasi (+ emoji cadangan jika gambar tidak ditemukan)
 const GAMBAR = {
   q0: ["assets/q0_start.png", "⛺"],
   q1: ["assets/q1_hutan.png", "🌲"],
@@ -97,9 +79,9 @@ const lapisanJalan = document.getElementById("lapisan-jalan");
 const lapisanLokasi = document.getElementById("lapisan-lokasi");
 const lapisanPenjelajah = document.getElementById("lapisan-penjelajah");
 
-const elemenLokasi = {}; // "q1" -> <g> lokasi
-const jalurJalan = {};   // "q0-q1" -> <path> jalan (untuk lintasan penjelajah)
-const sorotJalan = {};   // "q0-q1" -> <path> sorotan oranye
+const elemenLokasi = {}; 
+const jalurJalan = {};   
+const sorotJalan = {};   
 
 function buatElemenSVG(tag, atribut = {}) {
   const el = document.createElementNS(svgNS, tag);
@@ -107,7 +89,7 @@ function buatElemenSVG(tag, atribut = {}) {
   return el;
 }
 
-// Membuat gambar; jika file tidak ada, otomatis diganti emoji
+
 function buatGambar([file, emoji], x, y, ukuran) {
   const grup = buatElemenSVG("g");
   const img = buatElemenSVG("image", {
@@ -132,14 +114,13 @@ function buatGambar([file, emoji], x, y, ukuran) {
   return grup;
 }
 
-// Jalan berbentuk kurva lembut dari pusat lokasi asal ke pusat lokasi tujuan
 function bentukJalan(asal, tujuan) {
   const [x1, y1] = POSISI[asal];
   const [x2, y2] = POSISI[tujuan];
   const mx = (x1 + x2) / 2;
   const my = (y1 + y2) / 2;
   const panjang = Math.hypot(x2 - x1, y2 - y1);
-  const belok = 28; // seberapa melengkung jalannya
+  const belok = 28; 
   const cx = mx + (-(y2 - y1) / panjang) * belok;
   const cy = my + ((x2 - x1) / panjang) * belok;
   return `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
@@ -161,7 +142,6 @@ function gambarJalan() {
       jalurJalan[`${asal}-${tujuan}`] = isi;
       sorotJalan[`${asal}-${tujuan}`] = sorot;
 
-      // Segitiga penunjuk arah transisi
       const L = isi.getTotalLength();
       const p1 = isi.getPointAtLength(L * 0.7);
       const p2 = isi.getPointAtLength(L * 0.72);
@@ -174,7 +154,6 @@ function gambarJalan() {
         })
       );
 
-      // Lencana simbol input di tengah jalan
       const tengah = isi.getPointAtLength(L * 0.45);
       const lencana = buatElemenSVG("g", {
         class: "lencana-simbol",
@@ -193,15 +172,12 @@ function gambarLokasi() {
   for (const [state, [x, y]] of Object.entries(POSISI)) {
     const grup = buatElemenSVG("g", { class: "lokasi", "data-state": state });
 
-    // Cahaya di bawah pulau
     grup.appendChild(buatElemenSVG("ellipse", { cx: x, cy: y + 30, rx: 62, ry: 22, class: "cahaya" }));
 
-    // Gambar pulau 3D
     const pulau = buatGambar(GAMBAR[state], x - UKURAN_PULAU / 2, y - UKURAN_PULAU / 2 - 8, UKURAN_PULAU);
     pulau.classList.add("pulau");
     grup.appendChild(pulau);
 
-    // Kilauan khusus final state
     if (FINAL_STATE.has(state)) {
       [[-45, -40], [48, -30], [0, -62]].forEach(([dx, dy]) => {
         const k = buatElemenSVG("text", { x: x + dx, y: y + dy, class: "kilau" });
@@ -210,7 +186,6 @@ function gambarLokasi() {
       });
     }
 
-    // Lencana nama: "q1 · Hutan" (final state ditandai ◎)
     const teksLencana = `${state} · ${STATES[state]}${FINAL_STATE.has(state) ? " ◎" : ""}`;
     const lebar = teksLencana.length * 7.5 + 18;
     const lencana = buatElemenSVG("g", { class: "lencana" });
@@ -226,7 +201,6 @@ function gambarLokasi() {
     elemenLokasi[state] = grup;
   }
 
-  // Panah penanda state awal
   const [xa, ya] = POSISI[STATE_AWAL];
   lapisanLokasi.appendChild(
     buatElemenSVG("polygon", {
@@ -242,12 +216,8 @@ function gambarLokasi() {
   );
 }
 
-// =====================================================================
-// BAGIAN 4: PENJELAJAH & ANIMASI PERPINDAHAN JALUR
-// =====================================================================
-
-const DURASI_JALAN = 1300; // lama penjelajah berjalan (milidetik)
-let penjelajahDiam = {};   // "q1" -> penjelajah yang sedang berdiri di lokasi itu
+const DURASI_JALAN = 1300; 
+let penjelajahDiam = {};   
 let sedangAnimasi = false;
 
 function tunggu(ms) {
@@ -256,11 +226,10 @@ function tunggu(ms) {
 
 function ulangiAnimasi(el, kelas) {
   el.classList.remove(kelas);
-  void el.getBoundingClientRect(); // paksa browser me-reset animasi
+  void el.getBoundingClientRect(); 
   el.classList.add(kelas);
 }
 
-// Membuat satu penjelajah; titik (x, y) adalah posisi kakinya
 function buatPenjelajah(x, y) {
   const luar = buatElemenSVG("g", { class: "penjelajah" });
   const badan = buatGambar(
@@ -280,13 +249,11 @@ function pindahkan(penjelajah, x, y) {
   penjelajah.setAttribute("transform", `translate(${x} ${y})`);
 }
 
-// Posisi kaki penjelajah saat berdiri di atas pulau
 function titikBerdiri(state) {
   const [x, y] = POSISI[state];
   return [x, y + 14];
 }
 
-// Menempatkan penjelajah diam di setiap state aktif
 function tempatkanPenjelajah(stateSet, denganLompatan) {
   for (const state of stateSet) {
     const [x, y] = titikBerdiri(state);
@@ -305,7 +272,6 @@ function hapusSemuaPenjelajah() {
   penjelajahDiam = {};
 }
 
-// Penjelajah berjalan menyusuri jalan dari asal ke tujuan
 function jalankanPenjelajah(asal, tujuan) {
   return new Promise((selesai) => {
     const jalan = jalurJalan[`${asal}-${tujuan}`];
@@ -315,9 +281,9 @@ function jalankanPenjelajah(asal, tujuan) {
 
     function langkahAnimasi(sekarang) {
       const t = Math.min((sekarang - waktuMulai) / DURASI_JALAN, 1);
-      const halus = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; // ease-in-out
+      const halus = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
       const titik = jalan.getPointAtLength(L * halus);
-      const ayunan = Math.abs(Math.sin(t * Math.PI * 8)) * -5; // efek melangkah
+      const ayunan = Math.abs(Math.sin(t * Math.PI * 8)) * -5;
       pindahkan(p, titik.x, titik.y + 14 + ayunan);
 
       if (t < 1) {
@@ -331,7 +297,6 @@ function jalankanPenjelajah(asal, tujuan) {
   });
 }
 
-// Penjelajah di state tanpa transisi: tersandung lalu menghilang
 function gugurkanPenjelajah(state) {
   const p = penjelajahDiam[state];
   if (p) {
@@ -348,10 +313,6 @@ function gugurkanPenjelajah(state) {
 function aturTombol(bisaDiklik) {
   document.querySelectorAll("button").forEach((b) => (b.disabled = !bisaDiklik));
 }
-
-// =====================================================================
-// BAGIAN 5: INTERAKSI TAMPILAN
-// =====================================================================
 
 let stateAktif = new Set([STATE_AWAL]);
 let inputString = "";
@@ -378,9 +339,8 @@ async function inputSimbol(simbol) {
   aturTombol(false);
 
   const stateLama = stateAktif;
-  const stateBaru = langkah(stateLama, simbol); // logika NFA (Bagian 2)
-
-  // Kelompokkan: jalur yang dilalui & state tanpa transisi (cabang mati)
+  const stateBaru = langkah(stateLama, simbol); 
+  
   const jalur = [];
   const stateMati = [];
   for (const state of stateLama) {
@@ -391,10 +351,8 @@ async function inputSimbol(simbol) {
 
   Object.values(elemenLokasi).forEach((g) => g.classList.remove("masuk", "menang"));
 
-  // 1. Penjelajah di cabang mati tersandung dan menghilang
   stateMati.forEach(gugurkanPenjelajah);
 
-  // 2. Penjelajah yang punya jalur berangkat (semua bersamaan)
   for (const [asal] of jalur) {
     if (penjelajahDiam[asal]) {
       penjelajahDiam[asal].remove();
@@ -412,7 +370,6 @@ async function inputSimbol(simbol) {
   jalur.forEach(([asal, tujuan]) => sorotJalan[`${asal}-${tujuan}`].classList.remove("nyala"));
   stateMati.forEach((s) => elemenLokasi[s].classList.remove("mati"));
 
-  // 3. Simpan hasil langkah & tempatkan penjelajah di state aktif yang baru
   stateAktif = stateBaru;
   inputString += simbol;
   hapusSemuaPenjelajah();
@@ -499,7 +456,6 @@ function perbaruiTampilan(stateSebelumnya) {
   ulangiAnimasi(labelHasil, "pop");
 }
 
-// Inisialisasi saat halaman dibuka
 gambarJalan();
 gambarLokasi();
 resetSimulasi();
